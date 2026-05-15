@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>幻想太空 〜 Cosmic Danmaku</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game-container">
+    <div id="ui-layer">
+        <div class="stats">
+            <div style="color: gold;">HI-SCORE: <span id="hi-score">0</span></div>
+            <div>SCORE: <span id="score">0</span></div>
+            <div style="color: #ffaa00;">GRAZE: <span id="graze">0</span></div>
+        </div>
+        <div class="lives-container" id="lives">❤️❤️❤️</div>
+        <div id="spell-card">符卡「星辰的螺旋軌跡」</div>
+        <div id="boss-bar"><div id="boss-hp"></div></div>
+    </div>
+    
+    <div id="overlay">
+        <h1 id="title">幻想太空 〜 Cosmic Danmaku</h1>
+        
+        <div id="leaderboard-section" style="margin-top: 15px; text-align: left; background: rgba(0,0,0,0.6); padding: 15px; border-radius: 8px; border: 1px solid #ff45ff; width: 320px; max-height: 200px; overflow-y: auto;">
+            <h3 style="color: gold; text-align: center; margin-top: 0; font-size: 18px;">🏆 宇宙排行榜 TOP 10</h3>
+            <ul id="leaderboard-list" style="list-style: none; padding: 0; margin: 0; color: white; font-size: 15px;">
+                <li>讀取中...</li>
+            </ul>
+        </div>
+        
+        <div class="upload-section">
+            <div style="color: #ffaa00; margin-bottom: 15px; font-size: 14px;">(選填) 自訂角色外觀</div>
+            <div class="upload-row">
+                <label>玩家暱稱：</label>
+                <input type="text" id="player-name-input" placeholder="輸入您的稱呼" value="宇宙勇者" style="padding: 5px; width: 150px; background: rgba(0,0,0,0.5); color: white; border: 1px solid #00d4ff;">
+            </div>
+            <div class="upload-row">
+                <label>主角圖片：</label>
+                <input type="file" id="player-img-input" accept="image/*">
+            </div>
+            <div class="upload-row">
+                <label>Boss圖片：</label>
+                <input type="file" id="boss-img-input" accept="image/*">
+            </div>
+        </div>
+
+        <p id="start-btn" class="start-btn">開始進入幻想</p>
+    </div>
+    
+    <canvas id="gameCanvas"></canvas>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>

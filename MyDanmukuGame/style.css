@@ -1,0 +1,115 @@
+:root {
+    --primary-bg: #050515;
+    --accent-pink: #ff45ff;
+    --accent-blue: #00d4ff;
+    --font: 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+}
+
+body {
+    margin: 0; padding: 0;
+    background-color: var(--primary-bg);
+    color: white;
+    font-family: var(--font);
+    display: flex; justify-content: center; align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #101030 0%, #050510 100%);
+}
+
+#game-container {
+    position: relative;
+    box-shadow: 0 0 60px rgba(120, 0, 255, 0.5);
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+canvas {
+    background: rgba(0, 0, 0, 0.9);
+    display: block;
+}
+
+#ui-layer {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.stats {
+    position: absolute; top: 15px; left: 20px;
+    font-size: 18px; font-weight: bold;
+    text-shadow: 2px 2px 4px black;
+    line-height: 1.5; /* 增加行距 */
+}
+
+.lives-container {
+    position: absolute; top: 15px; right: 20px;
+    color: #ff55aa; font-size: 20px;
+}
+
+#spell-card {
+    position: absolute; top: 70px; right: -450px;
+    background: linear-gradient(90deg, rgba(255,0,255,0) 0%, rgba(255,0,255,0.6) 20%, rgba(255,0,255,0.8) 50%, rgba(255,0,255,0) 100%);
+    padding: 10px 60px;
+    font-style: italic;
+    font-weight: bold;
+    transition: right 0.6s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    white-space: nowrap;
+}
+
+#boss-bar {
+    position: absolute; top: 15px; left: 50%; transform: translateX(-50%);
+    width: 400px; height: 8px; background: rgba(255,255,255,0.2);
+    border: 1px solid white; display: none;
+}
+
+#boss-hp { 
+    height: 100%; width: 100%; 
+    background: linear-gradient(90deg, #ff0055, #ffaa00); 
+    transition: width 0.1s; 
+}
+
+#overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    background: rgba(0,0,0,0.85);
+    z-index: 20;
+}
+
+#overlay h1 { 
+    font-size: 50px; color: var(--accent-pink); 
+    text-shadow: 0 0 20px var(--accent-pink); margin: 0; text-align: center;
+}
+
+.upload-section {
+    margin-top: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    pointer-events: auto;
+}
+
+.upload-row {
+    margin: 10px 0;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 300px;
+}
+
+input[type="file"] {
+    font-size: 14px;
+    color: #ccc;
+}
+
+#overlay p.start-btn { 
+    font-size: 20px; cursor: pointer; color: #fff; border: 2px solid #fff; 
+    padding: 15px 30px; border-radius: 8px; margin-top: 30px; transition: 0.3s; 
+    font-weight: bold; pointer-events: auto;
+}
+
+#overlay p.start-btn:hover { 
+    background: white; color: black; box-shadow: 0 0 20px white; 
+}

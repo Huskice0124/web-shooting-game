@@ -1,0 +1,10 @@
+CREATE DATABASE IF NOT EXISTS danmaku_game;
+USE danmaku_game;
+
+CREATE TABLE IF NOT EXISTS leaderboard (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    player_name VARCHAR(50) NOT NULL,
+    score INT NOT NULL,
+    stage INT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
